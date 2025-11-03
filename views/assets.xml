@@ -1,0 +1,13 @@
+<odoo>
+  <template id="assets_backend" inherit_id="web.assets_backend" name="Helpdesk AI Assets">
+    <xpath expr="." position="inside">
+      <script type="module" src="/oai_helpdesk_assist/static/src/js/dashboard.js"/>
+      <t t-call-assets="oai_helpdesk_assist.assets_qweb" t-js="false"/>
+    </xpath>
+  </template>
+
+  <template id="assets_qweb" name="Helpdesk AI QWeb">
+    <t t-call="web._assets_qweb"/>
+    <t t-raw="0"/>
+  </template>
+</odoo>

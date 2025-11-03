@@ -1,0 +1,26 @@
+<templates id="tmpl" xml:space="preserve">
+  <t t-name="oai_helpdesk_assist.Dashboard">
+    <div class="oai-dashboard">
+      <div class="kpis">
+        <div>Abiertos: <t t-esc="state.kpis.open"/></div>
+        <div>En progreso: <t t-esc="state.kpis.in_progress"/></div>
+        <div>Estancados: <t t-esc="state.kpis.stuck"/></div>
+      </div>
+      <div class="grid">
+        <div class="tickets">
+          <t t-foreach="state.tickets" t-as="t" t-key="t.id">
+            <div class="ticket" t-on-click="() => selectTicket(t)">
+              <span t-esc="t.name"/> — <span t-esc="t.stage_name"/>
+            </div>
+          </t>
+        </div>
+        <div class="suggestions">
+          <button type="button" t-on-click="generateForSelected">Generar con IA</button>
+          <t t-foreach="state.suggestions" t-as="s" t-key="s.id">
+            <div class="suggestion"><pre t-esc="s.response_text"/></div>
+          </t>
+        </div>
+      </div>
+    </div>
+  </t>
+</templates>

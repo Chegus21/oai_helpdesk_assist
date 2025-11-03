@@ -1,0 +1,22 @@
+<odoo>
+  <record id="view_helpdesk_ticket_form_ai" model="ir.ui.view">
+    <field name="name">helpdesk.ticket.form.ai</field>
+    <field name="model">helpdesk.ticket</field>
+    <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+    <field name="arch" type="xml">
+      <header position="inside">
+        <button name="action_generate_ai_suggestion" type="object" string="Generar con IA" class="oe_highlight"/>
+      </header>
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Sugerencias IA">
+          <button name="%(action_assist_suggestion)d" type="action" string="Abrir sugerencias" class="btn-secondary"/>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="action_helpdesk_ai_dashboard" model="ir.actions.client">
+    <field name="name">Helpdesk AI Dashboard</field>
+    <field name="tag">oai_helpdesk_assist.dashboard_action</field>
+  </record>
+</odoo>

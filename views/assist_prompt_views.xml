@@ -1,0 +1,36 @@
+<odoo>
+  <record id="view_assist_prompt_tree" model="ir.ui.view">
+    <field name="name">assist.prompt.tree</field>
+    <field name="model">assist.prompt</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="provider"/>
+        <field name="active"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_assist_prompt_form" model="ir.ui.view">
+    <field name="name">assist.prompt.form</field>
+    <field name="model">assist.prompt</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="provider"/>
+            <field name="template" widget="text"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_assist_prompt" model="ir.actions.act_window">
+    <field name="name">Prompts</field>
+    <field name="res_model">assist.prompt</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+</odoo>

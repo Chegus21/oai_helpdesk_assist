@@ -1,0 +1,5 @@
+<odoo>
+  <menuitem id="menu_helpdesk_ai_root" name="Helpdesk AI" parent="helpdesk.menu_helpdesk_root"/>
+  <menuitem id="menu_helpdesk_ai_prompts" name="Prompts" parent="menu_helpdesk_ai_root" action="action_assist_prompt"/>
+  <menuitem id="menu_helpdesk_ai_suggestions" name="Sugerencias" parent="menu_helpdesk_ai_root" action="action_assist_suggestion"/>
+</odoo>

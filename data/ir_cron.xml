@@ -1,0 +1,12 @@
+<odoo>
+  <record id="ir_cron_refresh_ai_suggestions" model="ir.cron">
+    <field name="name">Refresh AI Suggestions</field>
+    <field name="model_id" ref="model_assist_suggestion"/>
+    <field name="state">code</field>
+    <field name="code">model.search([('state','=','pending')])._process_ai_call()</field>
+    <field name="interval_type">minutes</field>
+    <field name="interval_number">5</field>
+    <field name="numbercall">-1</field>
+    <field name="active">True</field>
+  </record>
+</odoo>

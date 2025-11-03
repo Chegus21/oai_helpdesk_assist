@@ -1,0 +1,53 @@
+<odoo>
+  <record id="view_assist_suggestion_tree" model="ir.ui.view">
+    <field name="name">assist.suggestion.tree</field>
+    <field name="model">assist.suggestion</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="ticket_id"/>
+        <field name="state"/>
+        <field name="score"/>
+        <field name="create_date"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_assist_suggestion_form" model="ir.ui.view">
+    <field name="name">assist.suggestion.form</field>
+    <field name="model">assist.suggestion</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_request_ai" type="object" string="Procesar" class="oe_highlight" attrs="{'invisible': [('state','in',['done'])]}"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="ticket_id"/>
+            <field name="prompt_id"/>
+            <field name="state" readonly="1"/>
+            <field name="score"/>
+          </group>
+          <notebook>
+            <page string="Solicitud">
+              <field name="request_payload" widget="text"/>
+            </page>
+            <page string="Respuesta">
+              <field name="response_text" widget="text"/>
+            </page>
+            <page string="Error" attrs="{'invisible': [('state','!=','error')]}">
+              <field name="error_message" widget="text"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_assist_suggestion" model="ir.actions.act_window">
+    <field name="name">Sugerencias</field>
+    <field name="res_model">assist.suggestion</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+</odoo>

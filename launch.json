@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Odoo 19: Run + Update oai_helpdesk_assist",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/odoo-bin",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-d", "odoo_dev_db",
+        "-u", "oai_helpdesk_assist",
+        "--addons-path=${workspaceFolder}/addons,${workspaceFolder}/custom_addons",
+        "--dev", "xml,reload, qweb"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  ]
+}
